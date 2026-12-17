@@ -1,0 +1,44 @@
+[
+ {
+  "mutacion": "control_con_fallos",
+  "modulo": "lean/AdLaw/Normas/NL19961219F.lean",
+  "debe": "compilar",
+  "compila": true,
+  "correcto": true
+ },
+ {
+  "mutacion": "quita",
+  "modulo": "lean/AdLaw/Normas/NL19961219F.lean",
+  "debe": "fallar",
+  "compila": false,
+  "correcto": true
+ },
+ {
+  "mutacion": "cambia",
+  "modulo": "lean/AdLaw/Normas/NL19961219F.lean",
+  "debe": "fallar",
+  "compila": false,
+  "correcto": true
+ },
+ {
+  "mutacion": "control_sin_fallos",
+  "modulo": "lean/AdLaw/Normas/NA19691004A.lean",
+  "debe": "compilar",
+  "compila": true,
+  "correcto": true
+ },
+ {
+  "mutacion": "añade",
+  "modulo": "lean/AdLaw/Normas/NA19691004A.lean",
+  "debe": "fallar",
+  "compila": false,
+  "correcto": true
+ },
+ {
+  "mutacion": "dato",
+  "modulo": "lean/AdLaw/Normas/NA19691004A.lean",
+  "debe": "fallar",
+  "compila": false,
+  "correcto": true
+ }
+]

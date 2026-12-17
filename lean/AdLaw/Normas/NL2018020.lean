@@ -1,0 +1,133 @@
+import AdLaw.Nucleo
+
+/-! Datos extraídos del Portal Jurídic del Principat d'Andorra (https://www.portaljuridicandorra.ad).
+    Los textos consolidados del portal no tienen carácter oficial; el único texto auténtico es el del BOPA.
+    Ni el Govern d’Andorra ni el Servei del BOPA participan en este proyecto. -/
+
+set_option maxRecDepth 200000
+set_option maxHeartbeats 0
+namespace AdLaw.Normas
+open AdLaw
+
+/-- Llei 20/2018, del 13 de setembre, reguladora del Fons Andorrà de Garantia de Dipòsits i del Sistema andorrà de garantia d’inversions (Text refós sense caràcter oficial) (texto servido por el Portal Jurídic el 2026-12-17) -/
+def «L2018020» : Norma where
+  articulos := [
+    ⟨2097152000, [1, 2], false, true⟩,
+    ⟨4194304000, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26], false, true⟩,
+    ⟨6291456000, [], false, true⟩,
+    ⟨8388608000, [1, 2, 3, 4, 5, 6, 7], false, true⟩,
+    ⟨10485760000, [1, 2], false, true⟩,
+    ⟨12582912000, [1, 2, 3, 4, 5, 6, 7, 8], false, true⟩,
+    ⟨14680064000, [1, 2, 3, 4, 5, 6, 7], false, true⟩,
+    ⟨16777216000, [1, 2, 3], false, true⟩,
+    ⟨18874368000, [1, 2, 3, 4, 5, 6], false, true⟩,
+    ⟨20971520000, [1, 2, 3, 4, 5, 6, 7], false, true⟩,
+    ⟨23068672000, [1, 2, 3, 4, 5, 6, 7, 8], false, true⟩,
+    ⟨25165824000, [1, 2, 3], false, true⟩,
+    ⟨27262976000, [1, 2, 3, 4, 5], false, true⟩,
+    ⟨29360128000, [1, 2, 3, 4], false, true⟩,
+    ⟨31457280000, [1, 2], false, true⟩,
+    ⟨33554432000, [1, 2, 3, 4, 5], false, true⟩,
+    ⟨35651584000, [1, 2, 3, 4], false, true⟩,
+    ⟨37748736000, [1, 2, 3, 4, 5, 6, 7, 8], false, true⟩,
+    ⟨39845888000, [1, 2, 3], false, true⟩,
+    ⟨41943040000, [1, 2, 3], false, true⟩,
+    ⟨44040192000, [1, 2], false, true⟩,
+    ⟨46137344000, [1, 2, 3, 4], false, true⟩,
+    ⟨48234496000, [1, 2, 3, 4, 5], false, true⟩,
+    ⟨50331648000, [1, 2, 3, 4, 5, 6, 7, 8], false, true⟩,
+    ⟨52428800000, [1, 2, 3, 4, 5, 6, 7, 8], false, true⟩,
+    ⟨54525952000, [1, 2, 3], false, true⟩,
+    ⟨56623104000, [1, 2, 3], false, true⟩]
+  citas := [
+    ⟨21, 4194304000, some 15, true⟩,
+    ⟨22, 4194304000, some 15, false⟩,
+    ⟨0, 8388608000, some 5, true⟩,
+    ⟨23, 8388608000, none, false⟩,
+    ⟨1, 10485760000, none, true⟩,
+    ⟨2, 10485760000, none, true⟩,
+    ⟨20, 14680064000, some 1, true⟩,
+    ⟨60, 14680064000, some 2, false⟩,
+    ⟨61, 14680064000, some 3, false⟩,
+    ⟨62, 14680064000, some 6, false⟩,
+    ⟨65, 14680064000, none, false⟩,
+    ⟨3, 16777216000, none, true⟩,
+    ⟨24, 16777216000, none, true⟩,
+    ⟨25, 16777216000, none, false⟩,
+    ⟨27, 16777216000, none, true⟩,
+    ⟨30, 16777216000, some 2, true⟩,
+    ⟨47, 16777216000, none, true⟩,
+    ⟨63, 16777216000, none, true⟩,
+    ⟨72, 16777216000, none, false⟩,
+    ⟨73, 16777216000, none, false⟩,
+    ⟨28, 18874368000, none, true⟩,
+    ⟨29, 18874368000, some 2, true⟩,
+    ⟨31, 18874368000, some 3, false⟩,
+    ⟨32, 18874368000, some 2, false⟩,
+    ⟨33, 18874368000, some 2, true⟩,
+    ⟨7, 20971520000, none, true⟩,
+    ⟨36, 20971520000, none, true⟩,
+    ⟨77, 20971520000, none, true⟩,
+    ⟨78, 20971520000, none, true⟩,
+    ⟨5, 23068672000, none, true⟩,
+    ⟨8, 23068672000, some 4, false⟩,
+    ⟨12, 23068672000, none, false⟩,
+    ⟨13, 23068672000, some 2, false⟩,
+    ⟨14, 23068672000, some 3, false⟩,
+    ⟨15, 23068672000, none, false⟩,
+    ⟨16, 23068672000, none, false⟩,
+    ⟨17, 23068672000, none, true⟩,
+    ⟨18, 23068672000, none, true⟩,
+    ⟨19, 23068672000, none, false⟩,
+    ⟨35, 23068672000, some 7, true⟩,
+    ⟨39, 23068672000, some 2, true⟩,
+    ⟨40, 23068672000, some 3, true⟩,
+    ⟨41, 23068672000, none, false⟩,
+    ⟨42, 23068672000, some 2, false⟩,
+    ⟨43, 23068672000, some 3, false⟩,
+    ⟨67, 23068672000, none, true⟩,
+    ⟨68, 23068672000, none, true⟩,
+    ⟨34, 25165824000, none, true⟩,
+    ⟨71, 25165824000, none, true⟩,
+    ⟨74, 25165824000, none, true⟩,
+    ⟨48, 29360128000, none, true⟩,
+    ⟨49, 29360128000, none, true⟩,
+    ⟨53, 29360128000, none, true⟩,
+    ⟨58, 29360128000, none, false⟩,
+    ⟨66, 29360128000, none, false⟩,
+    ⟨4, 31457280000, none, true⟩,
+    ⟨51, 31457280000, none, false⟩,
+    ⟨64, 31457280000, none, true⟩,
+    ⟨54, 33554432000, some 2, true⟩,
+    ⟨57, 35651584000, some 2, true⟩,
+    ⟨6, 37748736000, none, true⟩,
+    ⟨50, 37748736000, none, true⟩,
+    ⟨59, 37748736000, some 6, false⟩,
+    ⟨69, 37748736000, none, true⟩,
+    ⟨70, 37748736000, some 6, true⟩,
+    ⟨79, 37748736000, none, true⟩,
+    ⟨80, 37748736000, none, true⟩,
+    ⟨81, 37748736000, none, true⟩,
+    ⟨37, 41943040000, none, true⟩,
+    ⟨38, 41943040000, none, true⟩,
+    ⟨55, 41943040000, none, true⟩,
+    ⟨56, 41943040000, none, true⟩,
+    ⟨26, 48234496000, none, true⟩,
+    ⟨52, 48234496000, none, true⟩,
+    ⟨75, 48234496000, none, true⟩,
+    ⟨76, 48234496000, none, true⟩,
+    ⟨9, 52428800000, none, true⟩,
+    ⟨44, 52428800000, none, true⟩,
+    ⟨10, 54525952000, none, true⟩,
+    ⟨45, 54525952000, none, true⟩,
+    ⟨82, 54525952000, some 3, true⟩,
+    ⟨11, 56623104000, none, true⟩,
+    ⟨46, 56623104000, none, true⟩]
+
+/-- Llei 20/2018, del 13 de setembre, reguladora del Fons Andorrà de Garantia de Dipòsits i del Sistema andorrà de garantia d’inversions (Text refós sense caràcter oficial)
+
+83 remisiones internas, 0 no resuelven. -/
+theorem «L2018020».remisiones : bienFormada «L2018020» = true ∧ fallos «L2018020» = [] := by
+  decide +kernel
+
+end AdLaw.Normas

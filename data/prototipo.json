@@ -1,0 +1,71 @@
+[
+ {
+  "id": "CONSTITUCIO",
+  "titulo": "Constitució del Principat d’Andorra",
+  "situacion": "vigente",
+  "fecha_documento": "28/04/1993",
+  "fecha_publicacion": "04/05/1993",
+  "entrada_vigor": "04/05/1993",
+  "propios": [
+   "Constitució"
+  ]
+ },
+ {
+  "id": "L2026018",
+  "titulo": "Llei 18/2026, del 15 de juliol, qualificada del Codi penal (Text refós sense caràcter oficial)",
+  "situacion": "vigente",
+  "fecha_documento": "15/07/2026",
+  "fecha_publicacion": "13/08/2026",
+  "entrada_vigor": "13/12/2026",
+  "propios": [
+   "Codi penal"
+  ]
+ },
+ {
+  "id": "L2021022",
+  "titulo": "Llei 22/2021, del 17 de setembre, de text consolidat del Codi de procediment civil (Text refós sense caràcter oficial)",
+  "situacion": "vigente",
+  "fecha_documento": "17/09/2021",
+  "fecha_publicacion": "13/10/2021",
+  "entrada_vigor": "14/10/2021",
+  "propios": [
+   "Codi de procediment civil"
+  ]
+ },
+ {
+  "id": "L2008017",
+  "titulo": "Llei 17/2008, del 3 d’octubre, de la seguretat social (Text refós sense caràcter oficial)",
+  "situacion": "vigente",
+  "fecha_documento": "03/10/2008",
+  "fecha_publicacion": "27/10/2008",
+  "entrada_vigor": "01/11/2009",
+  "propios": []
+ },
+ {
+  "id": "L2014005",
+  "titulo": "Llei 5/2014, del 24 d’abril, de l’impost sobre la renda de les persones físiques (Text refós sense caràcter oficial)",
+  "situacion": "vigente",
+  "fecha_documento": "24/04/2014",
+  "fecha_publicacion": "21/05/2014",
+  "entrada_vigor": "22/05/2014",
+  "propios": []
+ },
+ {
+  "id": "L20001229C",
+  "titulo": "Llei general d'ordenació del territori i urbanisme, del 29 de desembre del 2000 (Text refós sense caràcter oficial)",
+  "situacion": "vigente",
+  "fecha_documento": "29/12/2000",
+  "fecha_publicacion": "24/01/2001",
+  "entrada_vigor": "14/02/2001",
+  "propios": []
+ },
+ {
+  "id": "L2007020",
+  "titulo": "Llei 20/2007, del 18 d’octubre, de societats anònimes i de responsabilitat limitada (Text refós sense caràcter oficial)",
+  "situacion": "vigente",
+  "fecha_documento": "18/10/2007",
+  "fecha_publicacion": "21/11/2007",
+  "entrada_vigor": "22/11/2007",
+  "propios": []
+ }
+]

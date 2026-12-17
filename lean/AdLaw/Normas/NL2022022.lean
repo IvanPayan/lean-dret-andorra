@@ -1,0 +1,131 @@
+import AdLaw.Nucleo
+
+/-! Datos extraídos del Portal Jurídic del Principat d'Andorra (https://www.portaljuridicandorra.ad).
+    Los textos consolidados del portal no tienen carácter oficial; el único texto auténtico es el del BOPA.
+    Ni el Govern d’Andorra ni el Servei del BOPA participan en este proyecto. -/
+
+set_option maxRecDepth 200000
+set_option maxHeartbeats 0
+namespace AdLaw.Normas
+open AdLaw
+
+/-- Llei 22/2022, del 9 de juny, de mesures per a la seguretat de les xarxes i dels sistemes d’informació (texto servido por el Portal Jurídic el 2026-12-17) -/
+def «L2022022» : Norma where
+  articulos := [
+    ⟨2097152000, [1, 2, 3], false, true⟩,
+    ⟨4194304000, [1, 2, 3, 4], false, true⟩,
+    ⟨6291456000, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39], false, true⟩,
+    ⟨8388608000, [1, 2, 3], false, true⟩,
+    ⟨10485760000, [1], false, true⟩,
+    ⟨12582912000, [1, 2, 3, 4, 5, 6], false, true⟩,
+    ⟨14680064000, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], false, true⟩,
+    ⟨16777216000, [1, 2, 3], false, true⟩,
+    ⟨18874368000, [1], false, true⟩,
+    ⟨20971520000, [1, 2, 3], false, true⟩,
+    ⟨23068672000, [1, 2, 3], false, true⟩,
+    ⟨25165824000, [1, 2, 3, 4, 5, 6], false, true⟩,
+    ⟨27262976000, [1, 2, 3, 4, 5], false, true⟩,
+    ⟨29360128000, [1, 2], false, true⟩,
+    ⟨31457280000, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], false, true⟩,
+    ⟨33554432000, [1, 2, 3, 4], false, true⟩,
+    ⟨35651584000, [1, 2], false, true⟩,
+    ⟨37748736000, [1, 2, 3, 4, 5, 6, 7, 8], false, true⟩,
+    ⟨39845888000, [1, 2], false, true⟩,
+    ⟨41943040000, [1, 2], false, true⟩,
+    ⟨44040192000, [1, 2, 3], false, true⟩,
+    ⟨46137344000, [1, 2, 3, 4], false, true⟩,
+    ⟨48234496000, [1, 2, 3, 4, 5, 6], false, true⟩,
+    ⟨50331648000, [1, 2, 3, 4], false, true⟩,
+    ⟨52428800000, [1, 2, 3, 4, 5, 6], false, true⟩,
+    ⟨54525952000, [1], false, true⟩,
+    ⟨56623104000, [1, 2, 3], false, true⟩,
+    ⟨58720256000, [1, 2, 3, 4], false, true⟩,
+    ⟨60817408000, [1, 2], false, true⟩,
+    ⟨62914560000, [1, 2], false, true⟩,
+    ⟨65011712000, [], false, true⟩,
+    ⟨67108864000, [1, 2, 3], false, true⟩,
+    ⟨69206016000, [], false, true⟩,
+    ⟨71303168000, [1, 2, 3, 4], false, true⟩,
+    ⟨73400320000, [1, 2], false, true⟩,
+    ⟨75497472000, [1, 2, 3, 4], false, true⟩,
+    ⟨77594624000, [], false, true⟩,
+    ⟨79691776000, [1, 2], false, true⟩,
+    ⟨81788928000, [1, 2], false, true⟩,
+    ⟨83886080000, [1, 2, 3], false, true⟩,
+    ⟨85983232000, [], false, true⟩]
+  citas := [
+    ⟨14, 4194304000, none, false⟩,
+    ⟨25, 4194304000, none, false⟩,
+    ⟨38, 4194304000, some 2, false⟩,
+    ⟨0, 6291456000, none, false⟩,
+    ⟨1, 6291456000, some 12, false⟩,
+    ⟨13, 6291456000, none, false⟩,
+    ⟨5, 8388608000, none, false⟩,
+    ⟨3, 12582912000, some 4, false⟩,
+    ⟨4, 12582912000, some 4, false⟩,
+    ⟨16, 12582912000, some 4, false⟩,
+    ⟨18, 12582912000, some 4, false⟩,
+    ⟨19, 12582912000, none, false⟩,
+    ⟨22, 12582912000, some 4, false⟩,
+    ⟨21, 20971520000, none, false⟩,
+    ⟨55, 20971520000, none, false⟩,
+    ⟨7, 23068672000, none, false⟩,
+    ⟨6, 25165824000, none, false⟩,
+    ⟨9, 25165824000, none, false⟩,
+    ⟨10, 25165824000, some 2, false⟩,
+    ⟨11, 25165824000, none, false⟩,
+    ⟨12, 25165824000, some 2, false⟩,
+    ⟨31, 25165824000, none, false⟩,
+    ⟨8, 27262976000, none, false⟩,
+    ⟨27, 27262976000, none, false⟩,
+    ⟨29, 27262976000, none, false⟩,
+    ⟨34, 27262976000, none, false⟩,
+    ⟨30, 29360128000, none, false⟩,
+    ⟨59, 29360128000, none, false⟩,
+    ⟨2, 31457280000, none, false⟩,
+    ⟨20, 31457280000, none, false⟩,
+    ⟨26, 31457280000, none, false⟩,
+    ⟨28, 31457280000, none, false⟩,
+    ⟨32, 31457280000, none, false⟩,
+    ⟨35, 31457280000, none, false⟩,
+    ⟨39, 31457280000, some 3, false⟩,
+    ⟨58, 31457280000, none, false⟩,
+    ⟨60, 31457280000, some 1, false⟩,
+    ⟨33, 33554432000, none, false⟩,
+    ⟨24, 37748736000, none, false⟩,
+    ⟨15, 39845888000, none, false⟩,
+    ⟨17, 39845888000, none, false⟩,
+    ⟨37, 48234496000, none, false⟩,
+    ⟨40, 48234496000, none, false⟩,
+    ⟨42, 48234496000, none, false⟩,
+    ⟨44, 48234496000, none, false⟩,
+    ⟨46, 48234496000, none, false⟩,
+    ⟨48, 48234496000, none, false⟩,
+    ⟨50, 48234496000, none, false⟩,
+    ⟨52, 48234496000, none, false⟩,
+    ⟨54, 48234496000, some 6, false⟩,
+    ⟨56, 48234496000, some 3, false⟩,
+    ⟨62, 48234496000, none, false⟩,
+    ⟨41, 50331648000, none, false⟩,
+    ⟨43, 50331648000, none, false⟩,
+    ⟨45, 50331648000, none, false⟩,
+    ⟨47, 50331648000, none, false⟩,
+    ⟨49, 50331648000, none, false⟩,
+    ⟨51, 50331648000, none, false⟩,
+    ⟨53, 50331648000, none, false⟩,
+    ⟨57, 50331648000, some 3, false⟩,
+    ⟨63, 50331648000, none, false⟩,
+    ⟨23, 52428800000, some 4, false⟩,
+    ⟨61, 56623104000, some 3, false⟩,
+    ⟨36, 71303168000, none, false⟩,
+    ⟨64, 71303168000, none, false⟩,
+    ⟨65, 77594624000, none, false⟩,
+    ⟨66, 77594624000, none, false⟩]
+
+/-- Llei 22/2022, del 9 de juny, de mesures per a la seguretat de les xarxes i dels sistemes d’informació
+
+67 remisiones internas, 0 no resuelven. -/
+theorem «L2022022».remisiones : bienFormada «L2022022» = true ∧ fallos «L2022022» = [] := by
+  decide +kernel
+
+end AdLaw.Normas

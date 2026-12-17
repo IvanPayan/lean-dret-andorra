@@ -1,0 +1,8 @@
+data/html/
+data/indice/
+lean/.lake/
+__pycache__/
+*.out
+data/catalogo.json
+*.log
+.DS_Store
