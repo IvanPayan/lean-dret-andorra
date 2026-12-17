@@ -15,7 +15,7 @@ for x in csv.DictReader(open(os.path.join(raiz, 'lean', 'citas_lean.csv'), encod
     if k not in ver: sin.append(k); continue
     usados.add(k); v = ver[k]
     filas.append(dict(norma=x['nombre_lean'], cita=x['cita'], desde=x['desde'], texto=x['texto'], art=x['art'], apt=x['apt'],
-                      estado=x['estado_lean'], ambito=x['ambito'], veredicto=v['veredicto'], motivo=v['motivo'], nota=v['nota']))
+                      estado=x['estado_lean'], ambito=x['ambito'], veredicto=v['veredicto'], motivo=v['motivo'], origen=v.get('origen', ''), nota=v['nota']))
 if sin or set(ver) - usados:
     sys.exit(f'sin veredicto: {sorted(set(sin))}\nveredictos sobrantes: {sorted(set(ver) - usados)}')
 with open(os.path.join(raiz, 'data', 'revision_fallos.tsv'), 'w', newline='', encoding='utf-8') as f:

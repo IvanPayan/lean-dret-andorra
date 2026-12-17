@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lean-dret-andorra · explorador de remissions</title>
+<style>
+  :root { --fg:#1d1d1f; --mute:#6b6b70; --line:#e3e3e6; --bg:#fff; --acc:#0b57d0; --chip:#f2f2f5; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#ececef; --mute:#a0a0a8; --line:#33333a; --bg:#151518; --acc:#8ab4f8; --chip:#24242a; } }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--fg); background:var(--bg); }
+  header, main { max-width:1200px; margin:0 auto; padding:16px 20px; }
+  h1 { font-size:20px; margin:8px 0 4px; }
+  p.sub { color:var(--mute); margin:0 0 12px; }
+  form { display:flex; flex-wrap:wrap; gap:10px; align-items:end; }
+  label { display:flex; flex-direction:column; font-size:12px; color:var(--mute); gap:3px; }
+  input[type=search], select { font:inherit; padding:6px 8px; border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--fg); }
+  input[type=search] { min-width:260px; }
+  #cuenta { margin:14px 0 6px; color:var(--mute); }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; }
+  th, td { text-align:left; vertical-align:top; padding:7px 8px; border-bottom:1px solid var(--line); }
+  th { font-weight:600; position:sticky; top:0; background:var(--bg); }
+  td.ctx { color:var(--mute); max-width:420px; }
+  code { background:var(--chip); padding:1px 5px; border-radius:4px; font-size:12px; white-space:nowrap; }
+  a { color:var(--acc); text-decoration:none; } a:hover { text-decoration:underline; }
+  .chip { display:inline-block; background:var(--chip); border-radius:10px; padding:0 7px; font-size:11.5px; margin-top:3px; }
+  button { font:inherit; padding:6px 12px; border:1px solid var(--line); border-radius:6px; background:var(--chip); color:var(--fg); cursor:pointer; }
+  details.leyenda { border:1px solid var(--line); border-radius:8px; padding:10px 14px; margin:4px 0 16px; }
+  details.leyenda summary { cursor:pointer; font-weight:600; }
+  details.leyenda[open] summary { margin-bottom:4px; }
+  details.leyenda section { background:var(--chip); border-radius:8px; padding:12px 16px 14px; margin-top:12px; }
+  details.leyenda h3 { font-size:12.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--acc); margin:0 0 10px; }
+  details.leyenda dl { display:grid; grid-template-columns:minmax(9em, 13em) 1fr; gap:8px 18px; margin:0; font-size:13.5px; }
+  details.leyenda dt { font-weight:600; } details.leyenda dd { margin:0; color:var(--mute); }
+  @media (max-width:700px) { details.leyenda dl { grid-template-columns:1fr; gap:2px 0; } details.leyenda dd { margin-bottom:8px; } }
+  .sig { font-weight:600; } .id { font-size:11.5px; color:var(--mute); }
+  details.nrm { border-bottom:1px solid var(--line); }
+  details.nrm > summary { cursor:pointer; display:grid; grid-template-columns:3.2em 13em 1fr auto; gap:10px; align-items:baseline; padding:8px 4px; list-style:none; }
+  details.nrm > summary::-webkit-details-marker { display:none; }
+  details.nrm > summary:hover { background:var(--chip); }
+  details.nrm[open] > summary { background:var(--chip); }
+  .rk { color:var(--mute); text-align:right; font-variant-numeric:tabular-nums; }
+  .tit { color:var(--mute); font-size:13.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .num { font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .fams { display:block; font-weight:400; font-size:11.5px; color:var(--mute); text-align:right; }
+  details.nrm .cuerpo { padding:4px 0 14px 3.6em; }
+  td.prec { font-weight:600; white-space:normal; min-width:9em; }
+  tr.nuevo td { border-top:2px solid var(--line); }
+  @media (max-width:700px) { details.nrm > summary { grid-template-columns:2.4em 1fr auto; } .tit { display:none; } details.nrm .cuerpo { padding-left:0; overflow-x:auto; } }
+  footer { color:var(--mute); font-size:12px; max-width:1200px; margin:0 auto; padding:10px 20px 30px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Explorador de remissions trencades en la legislació vigent d’Andorra</h1>
+  <p class="sub"><b>$errors errors confirmats al BOPA</b> en $normes normes, de <a href="https://github.com/IvanPayan/lean-dret-andorra">lean-dret-andorra</a>:
+    remissions internes a articles o apartats que no existeixen o estan derogats. El corpus són els $corpus documents que el
+    Portal jurídic marcava com a vigents el 16/12/2026; Lean demostra, norma per norma, la llista exacta de les remissions
+    que no resolen ($total), i cadascuna s’ha revisat a mà. Per defecte es mostren només els errors confirmats; amb el filtre
+    «Veredicte» es veuen també les descartades.</p>
+  <details class="leyenda">
+    <summary>Què vol dir cada cosa</summary>
+    <section>
+      <h3>Tipus · què falla</h3>
+      <dl>
+        <dt>Article inexistent</dt><dd>La norma no té l’article citat.</dd>
+        <dt>Apartat inexistent</dt><dd>L’article existeix, però no té aquest apartat, o l’apartat està eliminat.</dd>
+        <dt>Buit</dt><dd>L’article citat està derogat o figura «Sense contingut».</dd>
+      </dl>
+    </section>
+    <section>
+      <h3>Veredicte · resultat de la revisió a mà</h3>
+      <dl>
+        <dt>Error confirmat</dt><dd>Comprovat llegint al BOPA la norma i la reforma que origina l’error.</dd>
+        <dt>Excepció comprensible</dt><dd>Disposició transitòria que cita la redacció anterior.</dd>
+        <dt>No és error</dt><dd>La cita remet a una altra norma sense anomenar-la al mateix paràgraf.</dd>
+        <dt>Dubtosa</dt><dd>No s’ha pogut decidir amb el que diu el BOPA.</dd>
+      </dl>
+    </section>
+    <section>
+      <h3>Columnes i marques</h3>
+      <dl>
+        <dt>Norma</dt><dd>Identificador del Portal jurídic i títol. Surten ordenades per nombre de remissions.</dd>
+        <dt>Cita</dt><dd>El que diu el text. Una cita a diversos articles o apartats dona una fila per cadascun que falla.</dd>
+        <dt>Origen</dt><dd>Reforma posterior: una norma deroga o elimina el precepte citat i no adapta la cita. Neix trencada: la cita ja era errònia en la llei de reforma que la va introduir. Errada d’origen: la norma es va publicar així.</dd>
+        <dt>explícita · implícita</dt><dd>Explícita: la cita diu de quina norma és («…d’aquesta Llei»). Implícita: no ho diu («l’article 12») i s’ha confirmat llegint-la.</dd>
+        <dt>Nota</dt><dd>Justificació de la revisió, amb el butlletí, la data i el document del BOPA llegits. Està redactada en castellà.</dd>
+      </dl>
+    </section>
+  </details>
+  <form id="f" onsubmit="return false">
+    <label>Cerca (norma, article, text)<input type="search" id="q" placeholder="L2018035, article 51, solvència…"></label>
+    <label>Veredicte<select id="veredicte"><option value="">tots</option></select></label>
+    <label>Tipus<select id="tipus"><option value="">tots</option></select></label>
+    <label>Classe<select id="classe"><option value="">totes</option></select></label>
+    <label>Origen<select id="origen"><option value="">tots</option></select></label>
+  </form>
+  <div id="cuenta" role="status" aria-live="polite"></div>
+</header>
+<main>
+  <div id="lista"></div>
+  <p><button id="mas" type="button">Mostra més normes</button></p>
+</main>
+<footer>Dades extretes del Portal jurídic del Principat d’Andorra, el text consolidat del qual no té caràcter oficial; l’únic text
+  autèntic és el del BOPA. Ni el Govern d’Andorra ni el Servei del BOPA participen en aquest projecte. La revisió s’ha fet amb
+  assistents d’IA i no és la d’un jurista. Si hi veieu un fals positiu, obriu un <em>issue</em>. Dades i anàlisi: CC BY 4.0.</footer>
+<script>
+const D = /*DATOS*/[];
+const C = Object.fromEntries(D.campos.map((c, i) => [c, i]));
+const PORTAL = 'https://www.portaljuridicandorra.ad/';
+const $ = id => document.getElementById(id);
+const esc = s => (s || '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const T = D.titulos || {};
+const TIPUS = {articuloNoExiste:'Article inexistent', apartadoNoExiste:'Apartat inexistent', sinContenido:'Buit'};
+const VER = {R:'Error confirmat', X:'Excepció comprensible', F:'No és error', '?':'Dubtosa'};
+const MOT = {articulo_derogado:'article derogat', apartado_derogado:'apartat eliminat', apartado_inexistent:'apartat inexistent', apartado_inexistente:'apartat inexistent',
+  articulo_inexistente:'article inexistent', numeracion_boletin:'numeració del butlletí', transitoria:'disposició transitòria', ajena_implicita:'remet a una altra norma', otra_norma:'remet a una altra norma'};
+const PLU = {R:['error confirmat', 'errors confirmats'], X:['excepció', 'excepcions'], F:['no és error', 'no són error'], '?':['dubtosa', 'dubtoses']};
+const ORI = {reforma_posterior:'Reforma posterior', neix_trencada:'Neix trencada', errada_origen:'Errada d’origen'};
+function opciones(sel, campo, nom) {
+  const n = {}; D.filas.forEach(r => { const v = r[C[campo]]; if (v) n[v] = (n[v] || 0) + 1; });
+  Object.keys(n).sort().forEach(v => { const o = document.createElement('option'); o.value = v; o.textContent = `${(nom && nom[v]) || v} (${n[v]})`; sel.appendChild(o); });
+}
+opciones($('veredicte'), 'veredicte', VER); opciones($('tipus'), 'tipus', TIPUS); opciones($('classe'), 'classe'); opciones($('origen'), 'origen', ORI);
+$('veredicte').value = 'R';
+const orden = new Intl.Collator('ca', {numeric:true, sensitivity:'base'});
+let grupos = [], mostrados = 0;
+function filtrar() {
+  const q = $('q').value.trim().toLowerCase(), ve = $('veredicte').value, ti = $('tipus').value, cl = $('classe').value, ori = $('origen').value;
+  const vis = D.filas.filter(r => (!ve || r[C.veredicte] === ve) && (!ti || r[C.tipus] === ti) && (!cl || r[C.classe] === cl) && (!ori || r[C.origen] === ori)
+    && (!q || [C.norma, C.desde, C.cita, C.context, C.nota].some(i => (r[i] || '').toLowerCase().includes(q)) || (T[r[C.norma]] || '').toLowerCase().includes(q)));
+  const g = new Map();
+  vis.forEach(r => { if (!g.has(r[C.norma])) g.set(r[C.norma], []); g.get(r[C.norma]).push(r); });
+  grupos = [...g.entries()].sort((a, b) => b[1].length - a[1].length || orden.compare(a[0], b[0]));
+  $('lista').innerHTML = ''; mostrados = 0; pintar();
+  $('cuenta').textContent = `${vis.length} ${vis.length === 1 ? 'remissió' : 'remissions'} en ${grupos.length} ${grupos.length === 1 ? 'norma' : 'normes'}, ordenades per nombre de remissions. Premeu una norma per veure’n els preceptes.`;
+  if (grupos.length === 1) $('lista').querySelector('details').open = true;
+}
+function fila(r, primero) {
+  const dest = 'article ' + esc(r[C.art]) + (r[C.apt] ? ', apartat ' + esc(r[C.apt]) : '');
+  return `<tr${primero ? ' class="nuevo"' : ''}><td class="prec">${primero ? esc(r[C.desde]).slice(0, 90) : ''}</td><td>${esc(r[C.cita]).slice(0, 90)}</td>
+    <td><b>${esc(TIPUS[r[C.tipus]] || r[C.tipus])}</b><br><span class="chip">${esc(r[C.ambit].replace('interna_', ''))}</span>
+      <br><span class="chip" title="Veredicte de la revisió (data/veredictos.tsv)">${esc(VER[r[C.veredicte]] || r[C.veredicte])}: ${esc(MOT[r[C.motiu]] || r[C.motiu].replace(/_/g, ' '))}</span></td>
+    <td><span class="chip">mateixa norma</span><br>${dest}</td><td>${esc(ORI[r[C.origen]] || '')}</td>
+    <td class="ctx">${esc(r[C.context])}<br><br><span title="Nota de la revisió">${esc(r[C.nota])}</span></td></tr>`;
+}
+function abrir(det) {
+  if (det.dataset.hecho) return; det.dataset.hecho = 1;
+  const filas = grupos[+det.dataset.i][1];
+  let prev = null;
+  det.querySelector('.cuerpo').innerHTML = `<p><a href="${PORTAL}${esc(det.dataset.id)}">Obre el text consolidat al Portal jurídic</a></p>
+    <table><thead><tr><th>Precepte</th><th>Cita</th><th>Tipus</th><th>Destí</th><th>Origen</th><th>Context i nota</th></tr></thead><tbody>`
+    + filas.map(r => { const p = r[C.desde] !== prev; prev = r[C.desde]; return fila(r, p); }).join('') + '</tbody></table>';
+}
+function pintar() {
+  const trozo = grupos.slice(mostrados, mostrados + 100);
+  $('lista').insertAdjacentHTML('beforeend', trozo.map(([id, fs], k) => {
+    const f = {}; fs.forEach(r => { const v = r[C.veredicte]; f[v] = (f[v] || 0) + 1; });
+    const prec = new Set(fs.map(r => r[C.desde])).size, nn = fs.length;
+    return `<details class="nrm" data-i="${mostrados + k}" data-id="${esc(id)}"><summary>
+      <span class="rk">${mostrados + k + 1}</span><span><span class="sig">${esc(id)}</span><br><span class="id">${esc(fs[0][C.classe])}</span></span>
+      <span class="tit" title="${esc(T[id] || '')}">${esc(T[id] || '')}</span>
+      <span class="num">${nn} ${nn === 1 ? 'remissió' : 'remissions'} · ${prec} ${prec === 1 ? 'precepte' : 'preceptes'}<span class="fams">${Object.entries(f).map(([a, n]) => `${n} ${(PLU[a] || [a, a])[n === 1 ? 0 : 1]}`).join(' · ')}</span></span>
+    </summary><div class="cuerpo"></div></details>`;
+  }).join(''));
+  mostrados += trozo.length;
+  $('mas').hidden = mostrados >= grupos.length;
+}
+$('lista').addEventListener('toggle', e => { if (e.target.open) abrir(e.target); }, true);
+['q', 'veredicte', 'tipus', 'classe', 'origen'].forEach(id => $(id).addEventListener('input', filtrar));
+$('mas').addEventListener('click', pintar);
+const h = new URLSearchParams(location.search).get('q'); if (h) $('q').value = h;
+filtrar();
+</script>
+</body>
+</html>

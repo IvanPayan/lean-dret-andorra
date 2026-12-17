@@ -1,5 +1,7 @@
 # lean-dret-andorra
 
+[![lean](https://github.com/IvanPayan/lean-dret-andorra/actions/workflows/lean.yml/badge.svg)](https://github.com/IvanPayan/lean-dret-andorra/actions/workflows/lean.yml)
+
 Auditoria en Lean 4 de les remissions internes de la legislació vigent del Principat d'Andorra, a partir del text
 consolidat del [Portal jurídic del Principat d'Andorra](https://www.portaljuridicandorra.ad). Segueix el mètode de
 [`lean-spanish-law`](https://github.com/IvanPayan/lean-spanish-law).
@@ -7,6 +9,9 @@ consolidat del [Portal jurídic del Principat d'Andorra](https://www.portaljurid
 **Estat: en construcció.** El corpus són els 880 documents que el Portal marcava com a vigents o pendents d'entrar
 en vigor el 16/12/2026 (277 lleis, 601 reglaments i 2 d'altres). De les 75 remissions que no resolen, 29 s'han
 confirmat com a errors llegint les normes al BOPA (17/12/2026) i 1 queda dubtosa.
+
+Les remissions que no resolen i la seva revisió es poden consultar a l'
+[explorador web](https://ivanpayan.github.io/lean-dret-andorra/) ([`results/explorador.html`](results/explorador.html)).
 
 ## Què fa
 
