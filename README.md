@@ -79,3 +79,19 @@ Dades extretes del Portal jurídic del Principat d'Andorra. Els textos consolida
 oficial; l'únic text autèntic és el del Butlletí Oficial del Principat d'Andorra. Aquest repositori no redistribueix
 els textos: publica només dades derivades (estructura, remissions, teoremes), cites breus de context i les empremtes
 SHA-256 del que es va descarregar. Ni el Govern d'Andorra ni el Servei del BOPA participen en aquest projecte.
+
+## Llicència i citació
+
+- **Codi** (`tools/`, `reproducir.sh` i el projecte Lean de `lean/`): llicència MIT ([`LICENSE`](LICENSE)).
+- **Dades, anàlisi i documentació** (`data/`, `results/`, `lean/citas_lean.csv` i aquest README, incloses la revisió
+  a mà i les conclusions): Creative Commons Reconeixement 4.0 Internacional
+  ([`LICENSE-CC-BY-4.0`](LICENSE-CC-BY-4.0)). Se'n pot fer qualsevol ús, també comercial, sempre que se'n reconegui
+  l'autoria i s'indiqui si s'hi han fet canvis.
+
+Aquestes llicències cobreixen només l'obra pròpia; no afecten els textos normatius ni els drets del Portal jurídic i
+del BOPA sobre els seus continguts.
+
+Per citar l'estudi, feu servir [`CITATION.cff`](CITATION.cff) (botó «Cite this repository» de GitHub):
+
+> Payan, Ivan (2026). *lean-dret-andorra: auditoria en Lean 4 de les remissions internes de la legislació vigent del
+> Principat d'Andorra*. <https://github.com/IvanPayan/lean-dret-andorra>

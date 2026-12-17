@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Si feu servir aquest estudi, el seu codi o les seves dades, citeu-lo així."
+title: "lean-dret-andorra: auditoria en Lean 4 de les remissions internes de la legislació vigent del Principat d'Andorra"
+type: software
+authors:
+  - family-names: Payan
+    given-names: Ivan
+repository-code: "https://github.com/IvanPayan/lean-dret-andorra"
+url: "https://github.com/IvanPayan/lean-dret-andorra"
+date-released: "2026-12-17"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - Lean 4
+  - dret andorrà
+  - remissions normatives
+  - BOPA
