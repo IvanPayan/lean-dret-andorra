@@ -19,7 +19,6 @@ def «R20251008C» : Norma where
     ⟨10485760000, [1, 2, 3, 4, 5, 6, 7, 8], false, true⟩,
     ⟨12582912000, [1, 2, 3, 4, 5, 6, 7, 8], false, true⟩]
   citas := [
-    ⟨0, 2097152000, none, true⟩,
     ⟨1, 2097152000, none, true⟩,
     ⟨2, 2097152000, none, true⟩,
     ⟨3, 2097152000, none, true⟩,
@@ -27,11 +26,13 @@ def «R20251008C» : Norma where
     ⟨5, 2097152000, none, true⟩,
     ⟨6, 2097152000, none, true⟩,
     ⟨7, 2097152000, none, true⟩,
-    ⟨8, 12582912000, none, false⟩]
+    ⟨8, 2097152000, none, true⟩,
+    ⟨0, 12582912000, none, false⟩,
+    ⟨9, 12582912000, none, false⟩]
 
 /-- Reglament, del 8 d’octubre del 2025, relatiu a l’adopció de normes tècniques de la Unió Europea aplicables en matèria de solvència, liquiditat i supervisió prudencial d’entitats bancàries i empreses d’inversió
 
-9 remisiones internas, 0 no resuelven. -/
+10 remisiones internas, 0 no resuelven. -/
 theorem «R20251008C».remisiones : bienFormada «R20251008C» = true ∧ fallos «R20251008C» = [] := by
   decide +kernel
 
