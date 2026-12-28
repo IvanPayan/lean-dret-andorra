@@ -14,6 +14,7 @@ python3 -I tools/descargar.py .                        # texto y ficha de las no
 python3 -I tools/corpus.py . > /dev/null               # estructura y remisiones → results/citas.csv, candidatos.csv, counts.json
 python3 -I tools/fichas.py . > /dev/null               # versiones y modificaciones → results/fichas.json
 python3 -I tools/a_lean.py .                           # datos y teoremas → lean/AdLaw/Normas/
+python3 -I tools/cruzadas.py .                         # remisiones entre normas → results/cruzadas.*, lean/AdLaw/Cruzadas.lean
 python3 -I tools/revision.py .                         # veredictos a mano (data/veredictos.tsv) → data/revision_fallos.tsv
 python3 -I tools/explorador.py .                       # página para consultarlas → results/explorador.html
 (cd lean && lake build)

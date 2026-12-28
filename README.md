@@ -52,6 +52,32 @@ Revisió a mà de les 79 que no resolen ([`data/revision_fallos.tsv`](data/revis
 La confirmació s'ha fet llegint al BOPA el text publicat de cada norma i de la reforma que origina l'error; no s'ha
 cercat si una correcció d'errata posterior l'ha esmenat (el text del Portal, que les incorpora, encara el mostra).
 
+## Remissions entre normes (`tools/cruzadas.py`)
+
+De les 6.048 remissions marcades com a `no_comprobada` a [`results/citas.csv`](results/citas.csv),
+[`tools/cruzadas.py`](tools/cruzadas.py) en vincula de manera determinista **4.918 (81,32 %)** a la seva norma de
+destí (per número de llei, àlies del catàleg `L2024018 → L2024018_E1`, títol verificat, relació reglament → llei
+mare o evidència de paràgraf segellada sense text brut a `data/evidencia_parrafos.json.gz`), incorporant l'estructura
+derivada de 4 suplements actius (`L2003010`, `L2014021`, `L2021010`, `L2022031`) i 9 històrics
+(`data/suplementos_cruzadas.json`).
+
+Reutilitzant exactament el nucli `AdLaw.Nucleo`, Lean comprova **4.705 remissions creuades** sobre **194 normes de
+destí** ([`lean/AdLaw/Cruzadas.lean`](lean/AdLaw/Cruzadas.lean), 194 teoremes amb `decide +kernel`, sense `sorry`,
+sense `native_decide` i només amb els axiomes estàndard):
+
+| Resultat en `AdLaw.Cruzadas` | Remissions |
+|---|---:|
+| Resol (`ok`, inclosos 26 articles sense apartats numerats i 2 duplicats) | 4.592 |
+| `articuloNoExiste` | 91 |
+| `sinContenido` | 17 |
+| `apartadoNoExiste` | 5 |
+| **Total comprovat en Lean** | **4.705** |
+
+Les 213 cites vinculades restants corresponen a referències fora de catàleg (`107`, triades per norma) i
+autoreferències (`106`), i les 1.130 no vinculades queden classificades per motiu (UE o dret estranger, anàfores
+sense antecedent únic, tractats internacionals, llistes compostes o decrets només al BOPA) a
+[`results/cruzadas.json`](results/cruzadas.json) i [`results/cruzadas.csv`](results/cruzadas.csv).
+
 ## Reproduir
 
 Cal Python 3.9 o posterior, només amb la biblioteca estàndard, i [elan](https://github.com/leanprover/elan) per a
@@ -70,8 +96,9 @@ els textos del Portal (unes 5 hores, amb pauses; es pot interrompre i reprendre)
 
 ## Límits
 
-- Només es comproven remissions a articles i apartats numerats de la mateixa norma. Les remissions a altres normes
-  vindran després.
+- Les remissions internes i les remissions creuades vinculables de forma determinista es comproven en Lean; les
+  1.130 remissions creuades residuals (UE/estranger, anàfores ambigües, decrets només al BOPA) es classifiquen a
+  `results/cruzadas.json` però no s'infereixen heurísticament.
 - Tres fitxes de situació (`R20190703A_1`, `L2021010_F`, `L2024018_E1`) no s'han pogut descarregar (error 404).
 - El detector és una heurística. Lean garanteix que el càlcul sobre les dades extretes és correcte, no que
   l'extracció ho sigui: per això cada candidat es revisa a mà.
