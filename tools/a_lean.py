@@ -14,7 +14,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import corpus
 
 SUFIJOS = ['bis', 'ter', 'quater', 'quinquies', 'sexies', 'septies', 'octies', 'nonies', 'decies',
-           'undecies', 'duodecies', 'terdecies', 'quaterdecies', 'quindecies']
+           'undecies', 'duodecies', 'terdecies', 'quaterdecies', 'quindecies',
+           'sexdecies', 'septdecies', 'octodecies', 'novodecies', 'vicies', 'unvicies', 'duovicies',
+           'tervicies', 'quatervicies', 'quinvicies', 'sexvicies', 'septvicies',
+           'tris', 'quarter', 'sexties']
 RE_CLAVE = re.compile(r'^(\d+)((?: (?:%s))*)$' % '|'.join(sorted(SUFIJOS, key=len, reverse=True)))
 
 def codigo(clave):
@@ -100,7 +103,8 @@ def main():
                'set_option maxRecDepth 200000', 'set_option maxHeartbeats 0', 'namespace AdLaw.Normas', 'open AdLaw', '']
         open(os.path.join(destino, modulo(n['id']) + '.lean'), 'w', encoding='utf-8').write('\n'.join(cab) + '\n' + r['lean'] + '\nend AdLaw.Normas\n')
         out.append(r)
-    open(os.path.join(raiz, 'lean', 'AdLaw.lean'), 'w').write('import AdLaw.Nucleo\n' + ''.join(f'import AdLaw.Normas.{modulo(r["nid"])}\n' for r in out))
+    extra = 'import AdLaw.Cruzadas\n' if os.path.exists(os.path.join(raiz, 'lean', 'AdLaw', 'Cruzadas.lean')) else ''
+    open(os.path.join(raiz, 'lean', 'AdLaw.lean'), 'w').write('import AdLaw.Nucleo\n' + ''.join(f'import AdLaw.Normas.{modulo(r["nid"])}\n' for r in out) + extra)
     with open(os.path.join(raiz, 'lean', 'citas_lean.csv'), 'w', newline='', encoding='utf-8') as f:
         w = csv.DictWriter(f, ['norma', 'cuerpo', 'nombre_lean', 'cita', 'desde', 'texto', 'art', 'apt', 'ambito', 'estado_lean', 'contexto'])
         w.writeheader()

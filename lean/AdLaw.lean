@@ -879,3 +879,4 @@ import AdLaw.Normas.NR20260128B
 import AdLaw.Normas.NL2026001
 import AdLaw.Normas.NR20260121A
 import AdLaw.Normas.NR20260114B
+import AdLaw.Cruzadas

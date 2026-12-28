@@ -7,8 +7,8 @@ consolidat del [Portal jurídic del Principat d'Andorra](https://www.portaljurid
 [`lean-spanish-law`](https://github.com/IvanPayan/lean-spanish-law).
 
 **Estat: en construcció.** El corpus són els 880 documents que el Portal marcava com a vigents o pendents d'entrar
-en vigor el 16/12/2026 (277 lleis, 601 reglaments i 2 d'altres). De les 75 remissions que no resolen, 29 s'han
-confirmat com a errors llegint les normes al BOPA (17/12/2026) i 1 queda dubtosa.
+en vigor el 16/12/2026 (277 lleis, 601 reglaments i 2 d'altres). De les 79 remissions que no resolen, 33 s'han
+confirmat com a errors llegint les normes al BOPA (17–28/12/2026) i 1 queda dubtosa.
 
 Les remissions que no resolen i la seva revisió es poden consultar a l'
 [explorador web](https://ivanpayan.github.io/lean-dret-andorra/) ([`results/explorador.html`](results/explorador.html)).
@@ -29,27 +29,54 @@ Les remissions que no resolen i la seva revisió es poden consultar a l'
 | | Documents | Articles | Remissions comprovades | No resolen |
 |---|---:|---:|---:|---:|
 | Lleis | 277 | 13.869 | 6.518 | 47 |
-| Reglaments | 601 | 13.169 | 5.188 | 28 |
+| Reglaments | 601 | 13.169 | 5.234 | 32 |
 | Altres | 2 | 181 | 33 | 0 |
-| **Total** | **880** | **27.219** | **11.739** | **75** |
+| **Total** | **880** | **27.219** | **11.785** | **79** |
 
 Lean demostra 892 teoremes (un per cada text amb articles: 418 documents en porten més d'un, per exemple el decret
 i el reglament que aprova), sense `sorry`, sense `native_decide` i només amb els axiomes estàndard.
 
-S'han detectat 17.993 cites a articles. 6.047 no es comproven perquè remeten a una altra norma o són ambigües, i 207
-són en textos sense articles numerats.
+S'han detectat 17.833 cites a articles (excloses 195 línies d'índex imprès dins l'article únic de dos decrets
+d'aprovació). 6.048 no es comproven perquè remeten a una altra norma o són ambigües, i 0 queden en textos sense
+articles numerats.
 
-Revisió a mà de les 75 que no resolen ([`data/revision_fallos.tsv`](data/revision_fallos.tsv)):
+Revisió a mà de les 79 que no resolen ([`data/revision_fallos.tsv`](data/revision_fallos.tsv)):
 
 | Veredicte | Remissions | Què vol dir |
 |---|---:|---|
-| `R` | 29 | Error real, confirmat al BOPA (18 normes): una reforma posterior deroga o elimina el precepte citat sense adaptar la cita (15); la cita ja neix trencada en una llei de reforma (5); o és una errada d'origen de la norma publicada (9). La nota de cada fila dona el butlletí, la data i el document llegits. |
+| `R` | 33 | Error real, confirmat al BOPA (18 normes): una reforma posterior deroga, elimina o renumera el precepte citat sense adaptar la cita (19); la cita ja neix trencada en una llei de reforma (5); o és una errada d'origen de la norma publicada (9). La nota de cada fila dona el butlletí, la data i el document llegits. |
 | `X` | 13 | Excepció comprensible: disposició transitòria que cita la redacció anterior. |
 | `F` | 32 | No és error: remet a una altra norma sense anomenar-la al mateix paràgraf. |
 | `?` | 1 | Dubtosa: la Llei 6/2014 deroga el capítol VI de la Llei de garantia dels drets de les persones amb discapacitat «pel que fa als serveis socials i sociosanitaris», i no és clar si l'article 36 citat queda derogat del tot. |
 
 La confirmació s'ha fet llegint al BOPA el text publicat de cada norma i de la reforma que origina l'error; no s'ha
 cercat si una correcció d'errata posterior l'ha esmenat (el text del Portal, que les incorpora, encara el mostra).
+
+## Remissions entre normes (`tools/cruzadas.py`)
+
+De les 6.048 remissions marcades com a `no_comprobada` a [`results/citas.csv`](results/citas.csv),
+[`tools/cruzadas.py`](tools/cruzadas.py) en vincula de manera determinista **4.918 (81,32 %)** a la seva norma de
+destí (per número de llei, àlies del catàleg `L2024018 → L2024018_E1`, títol verificat, relació reglament → llei
+mare o evidència de paràgraf segellada sense text brut a `data/evidencia_parrafos.json.gz`), incorporant l'estructura
+derivada de 4 suplements actius (`L2003010`, `L2014021`, `L2021010`, `L2022031`) i 9 històrics
+(`data/suplementos_cruzadas.json`).
+
+Reutilitzant exactament el nucli `AdLaw.Nucleo`, Lean comprova **4.705 remissions creuades** sobre **194 normes de
+destí** ([`lean/AdLaw/Cruzadas.lean`](lean/AdLaw/Cruzadas.lean), 194 teoremes amb `decide +kernel`, sense `sorry`,
+sense `native_decide` i només amb els axiomes estàndard):
+
+| Resultat en `AdLaw.Cruzadas` | Remissions |
+|---|---:|
+| Resol (`ok`, inclosos 26 articles sense apartats numerats i 2 duplicats) | 4.592 |
+| `articuloNoExiste` | 91 |
+| `sinContenido` | 17 |
+| `apartadoNoExiste` | 5 |
+| **Total comprovat en Lean** | **4.705** |
+
+Les 213 cites vinculades restants corresponen a referències fora de catàleg (`107`, triades per norma) i
+autoreferències (`106`), i les 1.130 no vinculades queden classificades per motiu (UE o dret estranger, anàfores
+sense antecedent únic, tractats internacionals, llistes compostes o decrets només al BOPA) a
+[`results/cruzadas.json`](results/cruzadas.json) i [`results/cruzadas.csv`](results/cruzadas.csv).
 
 ## Reproduir
 
@@ -69,8 +96,9 @@ els textos del Portal (unes 5 hores, amb pauses; es pot interrompre i reprendre)
 
 ## Límits
 
-- Només es comproven remissions a articles i apartats numerats de la mateixa norma. Les remissions a altres normes
-  vindran després.
+- Les remissions internes i les remissions creuades vinculables de forma determinista es comproven en Lean; les
+  1.130 remissions creuades residuals (UE/estranger, anàfores ambigües, decrets només al BOPA) es classifiquen a
+  `results/cruzadas.json` però no s'infereixen heurísticament.
 - Tres fitxes de situació (`R20190703A_1`, `L2021010_F`, `L2024018_E1`) no s'han pogut descarregar (error 404).
 - El detector és una heurística. Lean garanteix que el càlcul sobre les dades extretes és correcte, no que
   l'extracció ho sigui: per això cada candidat es revisa a mà.

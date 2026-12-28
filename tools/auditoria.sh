@@ -9,7 +9,8 @@ fi
 T=$(mktemp -d)/Auditoria.lean
 {
   echo 'import AdLaw'
-  for f in AdLaw/Normas/*.lean; do
+  for f in AdLaw/Normas/*.lean AdLaw/Cruzadas.lean; do
+    [ -f "$f" ] || continue
     ns=$(grep -m1 '^namespace' "$f" | cut -d' ' -f2)
     grep '^theorem' "$f" | cut -d' ' -f2 | while read -r th; do echo "#print axioms $ns.$th"; done
   done

@@ -27,12 +27,13 @@ def «R20220615B» : Norma where
     ⟨27262976000, [], false, true⟩,
     ⟨29360128000, [], false, true⟩]
   citas := [
-    ⟨0, 18874368000, none, false⟩,
-    ⟨1, 20971520000, none, false⟩]
+    ⟨1, 18874368000, none, false⟩,
+    ⟨2, 20971520000, none, false⟩,
+    ⟨0, 25165824000, some 2, false⟩]
 
 /-- Reglament, del 15 de juny del 2022, pel qual s’estableixen les condicions per a la importació, l’exportació i el transport de flora protegida
 
-2 remisiones internas, 0 no resuelven. -/
+3 remisiones internas, 0 no resuelven. -/
 theorem «R20220615B».remisiones : bienFormada «R20220615B» = true ∧ fallos «R20220615B» = [] := by
   decide +kernel
 
