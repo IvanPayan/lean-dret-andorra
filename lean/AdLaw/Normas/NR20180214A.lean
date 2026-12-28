@@ -46,15 +46,22 @@ def «R20180214A» : Norma where
     ⟨67108864000, [], false, true⟩,
     ⟨69206016000, [], false, true⟩]
   citas := [
-    ⟨0, 6291456000, none, false⟩,
-    ⟨1, 6291456000, none, false⟩,
-    ⟨2, 25165824000, none, true⟩,
-    ⟨3, 25165824000, none, true⟩,
-    ⟨4, 44040192000, none, true⟩]
+    ⟨2, 4194304000, some 2, true⟩,
+    ⟨0, 6291456000, none, true⟩,
+    ⟨7, 6291456000, none, false⟩,
+    ⟨8, 6291456000, none, false⟩,
+    ⟨1, 10485760000, none, false⟩,
+    ⟨3, 20971520000, none, true⟩,
+    ⟨4, 23068672000, none, true⟩,
+    ⟨5, 25165824000, none, true⟩,
+    ⟨9, 25165824000, none, true⟩,
+    ⟨10, 25165824000, none, true⟩,
+    ⟨6, 44040192000, none, true⟩,
+    ⟨11, 44040192000, none, true⟩]
 
 /-- Reglament, del 14 de febrer del 2018, pel qual s’estableixen les condicions tecnicosanitàries per a la prevenció i el control de la legionel·losi
 
-5 remisiones internas, 0 no resuelven. -/
+12 remisiones internas, 0 no resuelven. -/
 theorem «R20180214A».remisiones : bienFormada «R20180214A» = true ∧ fallos «R20180214A» = [] := by
   decide +kernel
 

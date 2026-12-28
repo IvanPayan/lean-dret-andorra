@@ -27,7 +27,6 @@ def «L2020017» : Norma where
     ⟨25165824000, [1, 2, 3], false, true⟩,
     ⟨27262976000, [1, 2], false, true⟩,
     ⟨29360128000, [], false, true⟩,
-    ⟨195035136000, [], false, true⟩,
     ⟨195035136064, [1, 2, 3], false, true⟩,
     ⟨195035136128, [], false, true⟩,
     ⟨195035136192, [1, 2, 3, 4, 5, 6, 7, 8], false, true⟩,
@@ -36,9 +35,9 @@ def «L2020017» : Norma where
     ⟨195035136448, [1, 2], false, true⟩,
     ⟨195035136512, [1, 2, 3], false, true⟩,
     ⟨195035136576, [1, 2], false, true⟩,
-    ⟨195035136640, [], false, true⟩]
+    ⟨195035136640, [], false, true⟩,
+    ⟨195035137856, [], false, true⟩]
   citas := [
-    ⟨6, 195035136000, none, false⟩,
     ⟨0, 195035136064, some 1, false⟩,
     ⟨1, 195035136064, some 1, false⟩,
     ⟨4, 195035136064, none, false⟩,
@@ -56,7 +55,8 @@ def «L2020017» : Norma where
     ⟨12, 195035136384, some 2, false⟩,
     ⟨13, 195035136384, none, false⟩,
     ⟨14, 195035136384, some 1, false⟩,
-    ⟨16, 195035136384, none, false⟩]
+    ⟨16, 195035136384, none, false⟩,
+    ⟨6, 195035137856, none, false⟩]
 
 /-- Llei 17/2020, del 4 de desembre, de text consolidat del Codi de Duana (Text refós sense caràcter oficial)
 

@@ -33,21 +33,23 @@ def «R20260729B» : Norma where
     ⟨39845888000, [1, 2, 3, 4, 5], false, true⟩,
     ⟨41943040000, [], false, true⟩]
   citas := [
-    ⟨5, 10485760000, none, false⟩,
-    ⟨2, 16777216000, none, false⟩,
-    ⟨0, 20971520000, none, false⟩,
-    ⟨6, 20971520000, none, false⟩,
-    ⟨1, 23068672000, none, false⟩,
-    ⟨7, 23068672000, none, false⟩,
-    ⟨3, 25165824000, none, false⟩,
-    ⟨8, 25165824000, none, false⟩,
-    ⟨9, 27262976000, none, false⟩,
-    ⟨10, 29360128000, none, false⟩,
-    ⟨4, 31457280000, some 2, true⟩]
+    ⟨7, 10485760000, none, false⟩,
+    ⟨4, 16777216000, none, false⟩,
+    ⟨2, 20971520000, none, false⟩,
+    ⟨8, 20971520000, none, false⟩,
+    ⟨3, 23068672000, none, false⟩,
+    ⟨9, 23068672000, none, false⟩,
+    ⟨0, 25165824000, none, false⟩,
+    ⟨5, 25165824000, none, false⟩,
+    ⟨10, 25165824000, none, false⟩,
+    ⟨11, 27262976000, none, false⟩,
+    ⟨12, 29360128000, none, false⟩,
+    ⟨1, 31457280000, none, false⟩,
+    ⟨6, 31457280000, some 2, true⟩]
 
 /-- Reglament, del 29 de juliol del 2026, de l’accés a l’Assistència Sanitària Pública
 
-11 remisiones internas, 0 no resuelven. -/
+13 remisiones internas, 0 no resuelven. -/
 theorem «R20260729B».remisiones : bienFormada «R20260729B» = true ∧ fallos «R20260729B» = [] := by
   decide +kernel
 

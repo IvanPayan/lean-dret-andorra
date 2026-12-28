@@ -11,7 +11,9 @@ Uso: python3 -I tools/corpus.py RAIZ [ID ...]
 """
 import re, sys, os, json, gzip, html, csv, collections
 
-SUFA = r'(?:bis|ter|qu[aà]ter|quinquies|sexies|septies|octies|nonies|decies|undecies|duodecies|terdecies|quaterdecies|quindecies)\b'
+SUFA = (r'(?:bis|ter|tris|qu[aà]ter|quarter|quinquies|sexies|sexties|septies|octies|nonies|decies|'
+        r'undecies|duodecies|terdecies|quaterdecies|quindecies|sexdecies|septdecies|octodecies|novodecies|'
+        r'vicies|unvicies|duovicies|tervicies|quatervicies|quinvicies|sexvicies|septvicies)\b')
 SUFS = rf'(?:[\s-]{SUFA})+'
 ITEM = rf'\d+(?:{SUFS})?(?:\.\d+)*(?:\.?\s?[a-z]\))?'
 SEP = r'(?:\s*,\s*|\s+(?:i|o|a|al|fins\s+a|fins\s+a\s+l[’\']|fins\s+al)\s+|\s*,\s*(?:i|o)\s+)'
@@ -217,9 +219,15 @@ def analizar(nid, pag, titulo='', propios=()):
             continue
         nue = len(UE.findall(todo))
         for p in u['paras']: cuerpo.append((u['tit'], p, False, u['cuerpo'], nue))
+    cuerpos_con_art = [j for j, e in enumerate(est) if e]
+    toc_linea = re.compile(rf'^\s*Article\s+\d+(?:{SUFS})?\.\s')
     res = []
     for tit, p, de_otra, nc, nue in cuerpo:
         todas = est[nc]
+        if not todas and re.match(r'Article\s+[úu]nic\b', tit, re.I) and toc_linea.match(p):
+            continue      # índex imprès dins l'Article únic d'un decret d'aprovació, no és una remissió
+        destino_nc = nc if todas else (cuerpos_con_art[0] if len(cuerpos_con_art) == 1 else nc)
+        todas_dest = est[destino_nc]
         cits, ocupado = [], []
         for rx in (APT, ART_APT):
             for m in rx.finditer(p):
@@ -239,12 +247,12 @@ def analizar(nid, pag, titulo='', propios=()):
             cits = [(m, art, apt, 'externa_o_ambigua' if amb == 'interna_implicita' else amb) for m, art, apt, amb in cits]
         if de_otra: cits = [(m, art, apt, 'externa_o_ambigua' if amb == 'interna_explicita' else amb) for m, art, apt, amb in cits]
         for m, art, apt, amb in cits:
-            r = dict(norma=nid, cuerpo=nc, desde=tit, cita=m.group(0), art=art, apt=apt or '', ambito=amb,
+            r = dict(norma=nid, cuerpo=destino_nc, desde=tit, cita=m.group(0), art=art, apt=apt or '', ambito=amb,
                      contexto=p[max(0, m.start() - 160):m.end() + 160].replace('\n', ' '))
-            dest = todas.get(art)
+            dest = todas_dest.get(art)
             if amb == 'externa_o_ambigua': r['estado'] = 'no_comprobada'
-            elif not todas: r['estado'] = 'cuerpo_sin_articulos'
-            elif not dest and any(art in e for j, e in enumerate(est) if j != nc):
+            elif not todas_dest: r['estado'] = 'cuerpo_sin_articulos'
+            elif not dest and any(art in e for j, e in enumerate(est) if j != destino_nc):
                 r['estado'], r['ambito'] = 'no_comprobada', 'otro_cuerpo'      # existe en otro texto del mismo documento
             elif not dest and amb == 'interna_implicita' and NOMBRA.search(re.sub(rf'{PROPIA}\s+(?:Llei|Reglament|Decret|Codi)', '', p)):
                 r['estado'], r['ambito'] = 'no_comprobada', 'externa_por_contexto'  # no existe aquí y el párrafo nombra otra norma

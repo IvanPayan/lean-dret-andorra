@@ -1,21 +1,18 @@
 {
  "total": {
   "articulos": 27219,
-  "citas": 17993,
-  "externa_o_ambigua|no_comprobada": 6013,
+  "citas": 17833,
+  "externa_o_ambigua|no_comprobada": 6014,
   "externa_por_contexto|no_comprobada": 34,
   "interna_explicita|APARTADO_NO_EXISTE": 1,
   "interna_explicita|ARTICULO_NO_EXISTE": 7,
   "interna_explicita|ARTICULO_SIN_CONTENIDO": 5,
-  "interna_explicita|cuerpo_sin_articulos": 6,
-  "interna_explicita|ok": 2124,
+  "interna_explicita|ok": 2130,
   "interna_implicita|APARTADO_NO_EXISTE": 19,
-  "interna_implicita|ARTICULO_NO_EXISTE": 26,
+  "interna_implicita|ARTICULO_NO_EXISTE": 30,
   "interna_implicita|ARTICULO_SIN_CONTENIDO": 17,
-  "interna_implicita|cuerpo_sin_articulos": 201,
-  "interna_implicita|ok": 9540,
-  "normas": 880,
-  "normas_sin_descargar": 0
+  "interna_implicita|ok": 9576,
+  "normas": 880
  },
  "por_norma": {
   "A19691004A": {
@@ -1472,9 +1469,7 @@
    "articulos": 81,
    "cuerpos": 1,
    "preceptos_excluidos": 2,
-   "numeros_repetidos": [
-    "24"
-   ],
+   "numeros_repetidos": [],
    "citas": 110,
    "externa_o_ambigua|no_comprobada": 42,
    "interna_explicita|ok": 3,
@@ -3027,8 +3022,7 @@
    "numeros_repetidos": [],
    "citas": 92,
    "externa_o_ambigua|no_comprobada": 12,
-   "interna_implicita|cuerpo_sin_articulos": 1,
-   "interna_implicita|ok": 79
+   "interna_implicita|ok": 80
   },
   "L2018035": {
    "articulos": 116,
@@ -3462,10 +3456,8 @@
    "preceptos_excluidos": 3,
    "numeros_repetidos": [],
    "citas": 12,
-   "interna_explicita|cuerpo_sin_articulos": 6,
-   "interna_explicita|ok": 3,
-   "interna_implicita|cuerpo_sin_articulos": 1,
-   "interna_implicita|ok": 2
+   "interna_explicita|ok": 9,
+   "interna_implicita|ok": 3
   },
   "R20180124A": {
    "articulos": 4,
@@ -3695,18 +3687,13 @@
    "articulos": 466,
    "cuerpos": 1,
    "preceptos_excluidos": 7,
-   "numeros_repetidos": [
-    "155",
-    "207",
-    "207 bis",
-    "293",
-    "293 bis"
-   ],
-   "citas": 2154,
-   "externa_o_ambigua|no_comprobada": 655,
+   "numeros_repetidos": [],
+   "citas": 2189,
+   "externa_o_ambigua|no_comprobada": 656,
    "interna_explicita|ok": 94,
    "interna_implicita|APARTADO_NO_EXISTE": 1,
-   "interna_implicita|ok": 1404
+   "interna_implicita|ARTICULO_NO_EXISTE": 4,
+   "interna_implicita|ok": 1434
   },
   "R20190227A": {
    "articulos": 25,
@@ -5264,8 +5251,7 @@
    "numeros_repetidos": [],
    "citas": 9,
    "externa_o_ambigua|no_comprobada": 6,
-   "interna_implicita|cuerpo_sin_articulos": 1,
-   "interna_implicita|ok": 2
+   "interna_implicita|ok": 3
   },
   "R20220615C": {
    "articulos": 7,
@@ -6441,9 +6427,7 @@
    "articulos": 174,
    "cuerpos": 1,
    "preceptos_excluidos": 4,
-   "numeros_repetidos": [
-    "6"
-   ],
+   "numeros_repetidos": [],
    "citas": 382,
    "externa_o_ambigua|no_comprobada": 76,
    "externa_por_contexto|no_comprobada": 1,
@@ -6841,8 +6825,7 @@
    "citas": 26,
    "externa_o_ambigua|no_comprobada": 16,
    "interna_explicita|ok": 8,
-   "interna_implicita|cuerpo_sin_articulos": 1,
-   "interna_implicita|ok": 1
+   "interna_implicita|ok": 2
   },
   "R20250910B": {
    "articulos": 18,
@@ -7216,10 +7199,9 @@
    "cuerpos": 2,
    "preceptos_excluidos": 5,
    "numeros_repetidos": [],
-   "citas": 191,
+   "citas": 49,
    "externa_o_ambigua|no_comprobada": 19,
    "interna_explicita|ok": 6,
-   "interna_implicita|cuerpo_sin_articulos": 142,
    "interna_implicita|ok": 24
   },
   "L2026023": {
@@ -7373,8 +7355,7 @@
    "citas": 14,
    "externa_o_ambigua|no_comprobada": 1,
    "interna_explicita|ok": 1,
-   "interna_implicita|cuerpo_sin_articulos": 2,
-   "interna_implicita|ok": 10
+   "interna_implicita|ok": 12
   },
   "R20260729C": {
    "articulos": 7,
@@ -7779,10 +7760,9 @@
    "cuerpos": 2,
    "preceptos_excluidos": 3,
    "numeros_repetidos": [],
-   "citas": 158,
+   "citas": 105,
    "externa_o_ambigua|no_comprobada": 101,
    "interna_explicita|ok": 3,
-   "interna_implicita|cuerpo_sin_articulos": 53,
    "interna_implicita|ok": 1
   },
   "R20260211A": {

@@ -7,8 +7,8 @@ consolidat del [Portal jurídic del Principat d'Andorra](https://www.portaljurid
 [`lean-spanish-law`](https://github.com/IvanPayan/lean-spanish-law).
 
 **Estat: en construcció.** El corpus són els 880 documents que el Portal marcava com a vigents o pendents d'entrar
-en vigor el 16/12/2026 (277 lleis, 601 reglaments i 2 d'altres). De les 75 remissions que no resolen, 29 s'han
-confirmat com a errors llegint les normes al BOPA (17/12/2026) i 1 queda dubtosa.
+en vigor el 16/12/2026 (277 lleis, 601 reglaments i 2 d'altres). De les 79 remissions que no resolen, 33 s'han
+confirmat com a errors llegint les normes al BOPA (17–28/12/2026) i 1 queda dubtosa.
 
 Les remissions que no resolen i la seva revisió es poden consultar a l'
 [explorador web](https://ivanpayan.github.io/lean-dret-andorra/) ([`results/explorador.html`](results/explorador.html)).
@@ -29,21 +29,22 @@ Les remissions que no resolen i la seva revisió es poden consultar a l'
 | | Documents | Articles | Remissions comprovades | No resolen |
 |---|---:|---:|---:|---:|
 | Lleis | 277 | 13.869 | 6.518 | 47 |
-| Reglaments | 601 | 13.169 | 5.188 | 28 |
+| Reglaments | 601 | 13.169 | 5.234 | 32 |
 | Altres | 2 | 181 | 33 | 0 |
-| **Total** | **880** | **27.219** | **11.739** | **75** |
+| **Total** | **880** | **27.219** | **11.785** | **79** |
 
 Lean demostra 892 teoremes (un per cada text amb articles: 418 documents en porten més d'un, per exemple el decret
 i el reglament que aprova), sense `sorry`, sense `native_decide` i només amb els axiomes estàndard.
 
-S'han detectat 17.993 cites a articles. 6.047 no es comproven perquè remeten a una altra norma o són ambigües, i 207
-són en textos sense articles numerats.
+S'han detectat 17.833 cites a articles (excloses 195 línies d'índex imprès dins l'article únic de dos decrets
+d'aprovació). 6.048 no es comproven perquè remeten a una altra norma o són ambigües, i 0 queden en textos sense
+articles numerats.
 
-Revisió a mà de les 75 que no resolen ([`data/revision_fallos.tsv`](data/revision_fallos.tsv)):
+Revisió a mà de les 79 que no resolen ([`data/revision_fallos.tsv`](data/revision_fallos.tsv)):
 
 | Veredicte | Remissions | Què vol dir |
 |---|---:|---|
-| `R` | 29 | Error real, confirmat al BOPA (18 normes): una reforma posterior deroga o elimina el precepte citat sense adaptar la cita (15); la cita ja neix trencada en una llei de reforma (5); o és una errada d'origen de la norma publicada (9). La nota de cada fila dona el butlletí, la data i el document llegits. |
+| `R` | 33 | Error real, confirmat al BOPA (18 normes): una reforma posterior deroga, elimina o renumera el precepte citat sense adaptar la cita (19); la cita ja neix trencada en una llei de reforma (5); o és una errada d'origen de la norma publicada (9). La nota de cada fila dona el butlletí, la data i el document llegits. |
 | `X` | 13 | Excepció comprensible: disposició transitòria que cita la redacció anterior. |
 | `F` | 32 | No és error: remet a una altra norma sense anomenar-la al mateix paràgraf. |
 | `?` | 1 | Dubtosa: la Llei 6/2014 deroga el capítol VI de la Llei de garantia dels drets de les persones amb discapacitat «pel que fa als serveis socials i sociosanitaris», i no és clar si l'article 36 citat queda derogat del tot. |

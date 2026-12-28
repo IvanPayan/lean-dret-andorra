@@ -14,7 +14,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import corpus
 
 SUFIJOS = ['bis', 'ter', 'quater', 'quinquies', 'sexies', 'septies', 'octies', 'nonies', 'decies',
-           'undecies', 'duodecies', 'terdecies', 'quaterdecies', 'quindecies']
+           'undecies', 'duodecies', 'terdecies', 'quaterdecies', 'quindecies',
+           'sexdecies', 'septdecies', 'octodecies', 'novodecies', 'vicies', 'unvicies', 'duovicies',
+           'tervicies', 'quatervicies', 'quinvicies', 'sexvicies', 'septvicies',
+           'tris', 'quarter', 'sexties']
 RE_CLAVE = re.compile(r'^(\d+)((?: (?:%s))*)$' % '|'.join(sorted(SUFIJOS, key=len, reverse=True)))
 
 def codigo(clave):
